@@ -1,16 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, FileText, ArrowUpRight } from 'lucide-react';
+import { Menu, X, FileText, ArrowUpRight, RotateCcw } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
 import { ResumeModal } from './ResumeModal';
 import { useSmoothScroll } from '../animations/useSmoothScroll';
 import { AudioController } from './AudioController';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onReplayIntro?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('identity');
   const { scrollTo } = useSmoothScroll();
   const rafId = useRef<number | null>(null);
 
@@ -76,8 +80,8 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
           {/* Brand Logo / Text */}
           <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, '#home')}
+            href="#identity"
+            onClick={(e) => handleNavClick(e, '#identity')}
             className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer min-w-0"
           >
             <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center text-white font-extrabold text-xs sm:text-sm shadow-sm shadow-red-600/40 group-hover:bg-red-700 transition-colors flex-shrink-0">
@@ -114,8 +118,20 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Action: Ambient Audio, Resume Download Button & Mobile Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+          {/* Right Action: Replay Intro, Ambient Audio, Resume Download Button & Mobile Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            {onReplayIntro && (
+              <button
+                type="button"
+                onClick={onReplayIntro}
+                title="Replay Cinematic Intro"
+                aria-label="Replay Cinematic Intro"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-[11px] font-mono transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5 text-red-500" />
+                <span className="hidden xl:inline">Intro</span>
+              </button>
+            )}
             {/* Cinematic Sound Controller */}
             <AudioController />
 
@@ -184,6 +200,19 @@ export const Navbar: React.FC = () => {
                   );
                 })}
                 <div className="pt-3 border-t border-white/10 mt-1 flex flex-col gap-2">
+                  {onReplayIntro && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onReplayIntro();
+                      }}
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-mono text-xs transition-colors cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 text-red-500" />
+                      <span>Replay Cinematic Intro</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => {

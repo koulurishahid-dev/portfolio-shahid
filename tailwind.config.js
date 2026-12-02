@@ -8,21 +8,18 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        kanit: ['Kanit', 'sans-serif'],
+        display: ['Syne', '"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
         brand: {
-          blue: '#1D4ED8',      // Professional Royal Blue
-          'blue-dark': '#1E40AF',
-          'blue-light': '#3B82F6',
-          secondary: '#60A5FA', // Light blue
-          navy: '#0F172A',      // Deep navy for high-contrast typography
-          'navy-light': '#1E293B',
-          muted: '#64748B',     // Muted slate
-          surface: '#FFFFFF',   // Clean card white
-          bg: '#F8FAFC',        // Light background
-          'bg-soft': '#F1F5F9', // Very soft blue/slate
-          accent: '#EFF6FF',    // Lightest blue tint
+          obsidian: '#09090B',
+          carbon: '#141418',
+          crimson: '#DC2626',
+          'crimson-bright': '#EF4444',
+          'crimson-deep': '#7F1D1D',
+          zinc: '#A1A1AA',
+          muted: '#71717A',
         },
       },
     },

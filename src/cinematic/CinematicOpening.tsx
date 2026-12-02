@@ -5,6 +5,7 @@ import { soundEngine } from './CinematicSoundEngine';
 
 interface CinematicOpeningProps {
   onComplete: () => void;
+  forcePlay?: boolean;
 }
 
 const FIRST_NAME = 'SHAHID'.split('');
@@ -20,7 +21,7 @@ interface WarpStar {
   size: number;
 }
 
-export const CinematicOpening: React.FC<CinematicOpeningProps> = ({ onComplete }) => {
+export const CinematicOpening: React.FC<CinematicOpeningProps> = ({ onComplete, forcePlay = false }) => {
   const [phase, setPhase] = useState<number>(1);
   const [progress, setProgress] = useState<number>(0);
   const [isAudioActive, setIsAudioActive] = useState<boolean>(false);
@@ -33,6 +34,7 @@ export const CinematicOpening: React.FC<CinematicOpeningProps> = ({ onComplete }
   const shouldReduceMotion = useReducedMotion();
 
   const [isSkipped] = useState(() => {
+    if (forcePlay) return false;
     try {
       return typeof window !== 'undefined' && !!sessionStorage.getItem('sk_cinematic_intro_seen');
     } catch {
@@ -63,6 +65,9 @@ export const CinematicOpening: React.FC<CinematicOpeningProps> = ({ onComplete }
 
     const t1 = setTimeout(() => setPhase(2), 180);
     const t2 = setTimeout(() => setPhase(3), 420);
+    const tAutoEnter = setTimeout(() => {
+      handleFinish();
+    }, 4600);
 
     const startTime = performance.now();
     const duration = 2200;
@@ -84,9 +89,10 @@ export const CinematicOpening: React.FC<CinematicOpeningProps> = ({ onComplete }
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(tAutoEnter);
       cancelAnimationFrame(progressRaf);
     };
-  }, [isSkipped, onComplete]);
+  }, [isSkipped, onComplete, handleFinish]);
 
   // Fullscreen 3D Starfield Warp + Perimeter Orbital Rings Canvas
   useEffect(() => {

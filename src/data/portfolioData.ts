@@ -60,13 +60,12 @@ export interface LearningItem {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Vision', href: '#vision' },
-  { label: 'Contact', href: '#contact' },
+  { label: '01 Identity', href: '#identity' },
+  { label: '02 Journey', href: '#journey' },
+  { label: '03 Mind', href: '#mind' },
+  { label: '04 Creations', href: '#creations' },
+  { label: '05 Vision', href: '#vision' },
+  { label: '06 Connect', href: '#connect' },
 ];
 
 export const PERSONAL_INFO = {
